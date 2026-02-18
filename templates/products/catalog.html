@@ -49,9 +49,9 @@
           <div class="mb-3">
             <label class="form-label small fw-semibold">Сортировка</label>
             <select name="sort" class="form-select form-select-sm">
-              <option value="newest" {% if sort == 'newest' %}selected{% endif %}>Новинки</option>
-              <option value="price_asc" {% if sort == 'price_asc' %}selected{% endif %}>Цена ↑</option>
               <option value="price_desc" {% if sort == 'price_desc' %}selected{% endif %}>Цена ↓</option>
+              <option value="price_asc" {% if sort == 'price_asc' %}selected{% endif %}>Цена ↑</option>
+              <option value="newest" {% if sort == 'newest' %}selected{% endif %}>Новинки</option>
               <option value="name" {% if sort == 'name' %}selected{% endif %}>По названию</option>
               <option value="bestseller" {% if sort == 'bestseller' %}selected{% endif %}>Бестселлеры</option>
               <option value="sale" {% if sort == 'sale' %}selected{% endif %}>Акции</option>

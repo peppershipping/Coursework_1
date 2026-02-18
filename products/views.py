@@ -56,7 +56,7 @@ def catalog_view(request):
             pass
 
     # Сортировка
-    sort = request.GET.get('sort', 'newest')
+    sort = request.GET.get('sort', 'price_desc')
 
     if sort == 'bestseller':
         products = products.filter(is_bestseller=True).order_by('-created_at')
