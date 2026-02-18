@@ -1,4 +1,4 @@
-from django.shortcuts import render, get_object_or_404
+from django.shortcuts import render, get_object_or_404, redirect
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
 from django.db.models import Q
@@ -6,8 +6,18 @@ from .models import Category, Product
 from .recommender import get_recommendations
 
 
+def home_view(request):
+    """Главная страница магазина"""
+    categories = Category.objects.filter(is_active=True)
+    new_products = Product.objects.filter(status='active').select_related('category').order_by('-created_at')[:8]
+    return render(request, 'products/home.html', {
+        'categories': categories,
+        'new_products': new_products,
+    })
+
+
 def catalog_view(request):
-    """Главная страница — каталог товаров"""
+    """Каталог товаров с фильтрами"""
     categories = Category.objects.filter(is_active=True)
     products = Product.objects.filter(status='active').select_related('category')
 
