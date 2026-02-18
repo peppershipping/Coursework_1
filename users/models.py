@@ -12,6 +12,7 @@ class UserProfile(models.Model):
         ('customer', 'Клиент'),
     ]
 
+
     user = models.OneToOneField(
         User,
         on_delete=models.CASCADE,
