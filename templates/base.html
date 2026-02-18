@@ -206,8 +206,7 @@
                     {% for cat in all_categories %}
                     <div class="col">
                         <a href="{% url 'products:catalog' %}?category={{ cat.slug }}"
-                           class="catalog-modal-cat shadow-sm"
-                           data-bs-dismiss="modal">
+                           class="catalog-modal-cat shadow-sm">
                             <div class="cat-icon">
                                 {% if forloop.counter == 1 %}<i class="bi bi-balloon-heart-fill"></i>
                                 {% elif forloop.counter == 2 %}<i class="bi bi-truck-front-fill"></i>

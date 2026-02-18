@@ -106,6 +106,14 @@ class Product(models.Model):
         blank=True,
         verbose_name='Бренд'
     )
+    is_bestseller = models.BooleanField(
+        default=False,
+        verbose_name='Бестселлер'
+    )
+    discount_percent = models.PositiveSmallIntegerField(
+        default=0,
+        verbose_name='Скидка (%)'
+    )
     created_at = models.DateTimeField(
         auto_now_add=True,
         verbose_name='Дата добавления'
@@ -126,6 +134,14 @@ class Product(models.Model):
 
     def is_available(self):
         return self.status == 'active' and self.stock > 0
+
+    def get_discounted_price(self):
+        """Цена с учётом скидки"""
+        if self.discount_percent and self.discount_percent > 0:
+            from decimal import Decimal
+            discount = self.price * Decimal(self.discount_percent) / Decimal(100)
+            return (self.price - discount).quantize(Decimal('0.01'))
+        return self.price
 
     def get_status_badge(self):
         badges = {

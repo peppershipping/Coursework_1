@@ -10,9 +10,13 @@ def home_view(request):
     """Главная страница магазина"""
     categories = Category.objects.filter(is_active=True)
     new_products = Product.objects.filter(status='active').select_related('category').order_by('-created_at')[:8]
+    bestseller_products = Product.objects.filter(status='active', is_bestseller=True).select_related('category')[:4]
+    sale_products = Product.objects.filter(status='active', discount_percent__gt=0).select_related('category')[:4]
     return render(request, 'products/home.html', {
         'categories': categories,
         'new_products': new_products,
+        'bestseller_products': bestseller_products,
+        'sale_products': sale_products,
     })
 
 

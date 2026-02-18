@@ -13,10 +13,10 @@ class CategoryAdmin(admin.ModelAdmin):
 
 @admin.register(Product)
 class ProductAdmin(admin.ModelAdmin):
-    list_display = ('name', 'category', 'price', 'stock', 'status', 'brand', 'created_at')
-    list_filter = ('status', 'category', 'brand')
+    list_display = ('name', 'category', 'price', 'discount_percent', 'stock', 'status', 'is_bestseller', 'brand', 'created_at')
+    list_filter = ('status', 'category', 'is_bestseller', 'brand')
     search_fields = ('name', 'brand', 'description')
-    list_editable = ('price', 'stock', 'status')
+    list_editable = ('price', 'stock', 'status', 'is_bestseller', 'discount_percent')
     readonly_fields = ('created_at', 'updated_at')
     ordering = ('-created_at',)
 
@@ -25,7 +25,7 @@ class ProductAdmin(admin.ModelAdmin):
             'fields': ('name', 'category', 'description', 'brand', 'image')
         }),
         ('Цена и наличие', {
-            'fields': ('price', 'stock', 'status')
+            'fields': ('price', 'discount_percent', 'stock', 'status', 'is_bestseller')
         }),
         ('Возрастная категория', {
             'fields': ('age_from', 'age_to')
