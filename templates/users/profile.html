@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+{% block title %}Мой профиль — ToyWorld{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-7">
+    <h2 class="mb-4"><i class="bi bi-person-circle text-warning"></i> Мой профиль</h2>
+    <div class="card shadow-sm border-0">
+      <div class="card-body p-4">
+        <div class="d-flex align-items-center mb-4 gap-3">
+          <div class="bg-warning rounded-circle d-flex align-items-center justify-content-center" style="width:64px;height:64px;">
+            <i class="bi bi-person-fill text-dark" style="font-size:2rem;"></i>
+          </div>
+          <div>
+            <h5 class="mb-0">{{ user.get_full_name|default:user.username }}</h5>
+            <span class="badge bg-secondary">{{ profile.get_role_display }}</span>
+          </div>
+        </div>
+        <form method="post" novalidate>
+          {% csrf_token %}
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label fw-semibold">Имя</label>
+              <input type="text" name="first_name" class="form-control" value="{{ user.first_name }}" maxlength="150">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label fw-semibold">Фамилия</label>
+              <input type="text" name="last_name" class="form-control" value="{{ user.last_name }}" maxlength="150">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label fw-semibold">Email</label>
+              <input type="email" name="email" class="form-control" value="{{ user.email }}">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label fw-semibold">Телефон</label>
+              <input type="tel" name="phone" class="form-control" value="{{ profile.phone }}" maxlength="20">
+            </div>
+            <div class="col-12">
+              <label class="form-label fw-semibold">Адрес доставки</label>
+              <textarea name="address" class="form-control" rows="2">{{ profile.address }}</textarea>
+            </div>
+          </div>
+          <div class="d-flex gap-2 mt-4">
+            <button type="submit" class="btn btn-warning fw-bold">
+              <i class="bi bi-check2"></i> Сохранить изменения
+            </button>
+            <a href="{% url 'orders:order_list' %}" class="btn btn-outline-secondary">
+              <i class="bi bi-bag"></i> Мои заказы
+            </a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

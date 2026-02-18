@@ -1,0 +1,87 @@
+{% extends 'base.html' %}
+{% block title %}Заказ №{{ order.pk }} — ToyWorld{% endblock %}
+
+{% block content %}
+<div class="d-flex align-items-center gap-3 mb-4">
+  <h2 class="mb-0"><i class="bi bi-receipt text-warning"></i> Заказ №{{ order.pk }}</h2>
+  <span class="badge bg-{{ order.get_status_badge }} fs-6">{{ order.get_status_display }}</span>
+</div>
+
+<div class="row g-4">
+  <!-- Состав заказа -->
+  <div class="col-lg-7">
+    <div class="card shadow-sm border-0 mb-4">
+      <div class="card-header bg-white fw-bold border-0">Состав заказа</div>
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-hover align-middle mb-0">
+            <thead class="table-light">
+              <tr>
+                <th>Товар</th>
+                <th class="text-center">Кол-во</th>
+                <th class="text-end">Цена</th>
+                <th class="text-end">Сумма</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for item in items %}
+              <tr>
+                <td>
+                  {{ item.product_name }}
+                  {% if item.product %}
+                  <br><small><a href="{% url 'products:detail' item.product.pk %}" class="text-muted">Открыть</a></small>
+                  {% endif %}
+                </td>
+                <td class="text-center">{{ item.quantity }}</td>
+                <td class="text-end">{{ item.price }} ₽</td>
+                <td class="text-end fw-bold">{{ item.get_total_price }} ₽</td>
+              </tr>
+              {% endfor %}
+            </tbody>
+            <tfoot class="table-light">
+              <tr>
+                <td colspan="3" class="text-end fw-bold">Итого:</td>
+                <td class="text-end fw-bold text-warning fs-5">{{ order.total_price }} ₽</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Кнопки -->
+    <div class="d-flex gap-2">
+      <a href="{% url 'orders:order_list' %}" class="btn btn-outline-secondary">← Все заказы</a>
+      {% if order.can_be_cancelled and order.user == user %}
+      <a href="{% url 'orders:cancel_order' order.pk %}" class="btn btn-outline-danger">
+        <i class="bi bi-x-circle"></i> Отменить заказ
+      </a>
+      {% endif %}
+    </div>
+  </div>
+
+  <!-- Детали -->
+  <div class="col-lg-5">
+    <div class="card shadow-sm border-0 mb-3">
+      <div class="card-header bg-white fw-bold border-0">Информация о доставке</div>
+      <div class="card-body">
+        <p class="mb-2"><i class="bi bi-geo-alt text-muted"></i> <strong>Адрес:</strong><br>{{ order.delivery_address }}</p>
+        <p class="mb-2"><i class="bi bi-credit-card text-muted"></i> <strong>Оплата:</strong> {{ order.get_payment_method_display }}</p>
+        <p class="mb-2"><i class="bi bi-calendar text-muted"></i> <strong>Оформлен:</strong> {{ order.created_at|date:"d.m.Y H:i" }}</p>
+        <p class="mb-2"><i class="bi bi-clock-history text-muted"></i> <strong>Обновлён:</strong> {{ order.updated_at|date:"d.m.Y H:i" }}</p>
+        {% if order.comment %}
+        <p class="mb-0"><i class="bi bi-chat text-muted"></i> <strong>Комментарий:</strong><br><em>{{ order.comment }}</em></p>
+        {% endif %}
+      </div>
+    </div>
+    {% if order.operator_note %}
+    <div class="card shadow-sm border-0 border-start border-4 border-info">
+      <div class="card-body">
+        <h6 class="fw-bold text-info"><i class="bi bi-info-circle"></i> Заметка оператора</h6>
+        <p class="mb-0">{{ order.operator_note }}</p>
+      </div>
+    </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

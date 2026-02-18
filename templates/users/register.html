@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+{% block title %}Регистрация — ToyWorld{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-6">
+    <div class="card shadow-sm border-0 mt-4">
+      <div class="card-body p-4">
+        <h3 class="card-title mb-4 text-center">
+          <i class="bi bi-person-plus text-warning"></i> Регистрация
+        </h3>
+        <form method="post" novalidate>
+          {% csrf_token %}
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label fw-semibold">Имя пользователя *</label>
+              <input type="text" name="username" class="form-control" placeholder="username" required maxlength="150" autofocus>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label fw-semibold">Email</label>
+              <input type="email" name="email" class="form-control" placeholder="example@mail.ru">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label fw-semibold">Имя</label>
+              <input type="text" name="first_name" class="form-control" placeholder="Иван" maxlength="150">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label fw-semibold">Фамилия</label>
+              <input type="text" name="last_name" class="form-control" placeholder="Иванов" maxlength="150">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label fw-semibold">Пароль *</label>
+              <input type="password" name="password1" class="form-control" placeholder="Минимум 6 символов" required minlength="6">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label fw-semibold">Повторите пароль *</label>
+              <input type="password" name="password2" class="form-control" placeholder="Повторите пароль" required>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label fw-semibold">Телефон</label>
+              <input type="tel" name="phone" class="form-control" placeholder="+7 (999) 123-45-67" maxlength="20">
+            </div>
+            <div class="col-12">
+              <label class="form-label fw-semibold">Адрес доставки</label>
+              <textarea name="address" class="form-control" rows="2" placeholder="Москва, ул. Примерная, д. 1, кв. 1"></textarea>
+            </div>
+          </div>
+          <div class="d-grid mt-4">
+            <button type="submit" class="btn btn-warning fw-bold">
+              <i class="bi bi-person-check"></i> Создать аккаунт
+            </button>
+          </div>
+        </form>
+        <hr>
+        <p class="text-center mb-0">
+          Уже есть аккаунт? <a href="{% url 'users:login' %}" class="text-warning fw-bold">Войти</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

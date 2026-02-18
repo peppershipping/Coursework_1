@@ -1,0 +1,128 @@
+{% extends 'base.html' %}
+{% block title %}{{ product.name }} — ToyWorld{% endblock %}
+
+{% block content %}
+<nav aria-label="breadcrumb" class="mb-4">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><a href="/">Каталог</a></li>
+    {% if product.category %}
+    <li class="breadcrumb-item">
+      <a href="/?category={{ product.category.slug }}">{{ product.category.name }}</a>
+    </li>
+    {% endif %}
+    <li class="breadcrumb-item active">{{ product.name }}</li>
+  </ol>
+</nav>
+
+<div class="row g-4">
+  <!-- Изображение -->
+  <div class="col-md-5">
+    <div class="card shadow-sm border-0">
+      {% if product.image %}
+      <img src="{{ product.image.url }}" class="img-fluid p-3" alt="{{ product.name }}" style="max-height:380px;object-fit:contain;">
+      {% else %}
+      <div class="d-flex align-items-center justify-content-center bg-light" style="height:300px;">
+        <i class="bi bi-gift text-secondary" style="font-size:5rem;"></i>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+
+  <!-- Информация о товаре -->
+  <div class="col-md-7">
+    {% if product.category %}
+    <span class="badge bg-light text-dark border mb-2">{{ product.category.name }}</span>
+    {% endif %}
+    <h2 class="mb-1">{{ product.name }}</h2>
+    {% if product.brand %}
+    <p class="text-muted mb-3">Бренд: <strong>{{ product.brand }}</strong></p>
+    {% endif %}
+
+    <div class="d-flex align-items-center gap-3 mb-3">
+      <span class="display-6 fw-bold text-warning">{{ product.price }} ₽</span>
+      {% if product.stock > 0 %}
+      <span class="badge bg-success fs-6"><i class="bi bi-check-circle"></i> В наличии ({{ product.stock }} шт.)</span>
+      {% else %}
+      <span class="badge bg-danger fs-6"><i class="bi bi-x-circle"></i> Нет в наличии</span>
+      {% endif %}
+    </div>
+
+    {% if product.age_from or product.age_to %}
+    <p class="mb-2"><i class="bi bi-person-arms-up text-muted"></i> Возраст: {{ product.age_from }}–{{ product.age_to }} лет</p>
+    {% endif %}
+
+    {% if product.description %}
+    <div class="mb-4">
+      <h6 class="fw-bold">Описание</h6>
+      <p class="text-muted">{{ product.description }}</p>
+    </div>
+    {% endif %}
+
+    <!-- Кнопки действий -->
+    <div class="d-flex gap-2 flex-wrap">
+      {% if user.is_authenticated %}
+        {% if product.stock > 0 %}
+        <a href="{% url 'orders:add_to_cart' product.pk %}" class="btn btn-warning fw-bold btn-lg">
+          <i class="bi bi-cart-plus"></i> Добавить в корзину
+        </a>
+        <a href="{% url 'orders:cart' %}" class="btn btn-outline-warning btn-lg">
+          <i class="bi bi-cart3"></i> Перейти в корзину
+        </a>
+        {% else %}
+        <button class="btn btn-secondary btn-lg" disabled>Нет в наличии</button>
+        {% endif %}
+        {% if user.profile.can_manage_products %}
+        <a href="{% url 'products:edit' product.pk %}" class="btn btn-outline-primary">
+          <i class="bi bi-pencil"></i> Редактировать
+        </a>
+        {% endif %}
+      {% else %}
+      <a href="{% url 'users:login' %}" class="btn btn-warning fw-bold btn-lg">
+        <i class="bi bi-cart-plus"></i> Добавить в корзину
+      </a>
+      {% endif %}
+      <a href="/" class="btn btn-outline-secondary">← В каталог</a>
+    </div>
+  </div>
+</div>
+
+<!-- AI-рекомендации -->
+{% if recommendations %}
+<div class="mt-5">
+  <h4 class="mb-1"><i class="bi bi-stars text-warning"></i> С этим товаром покупают</h4>
+  <p class="text-muted small mb-3">
+    <i class="bi bi-robot"></i> Рекомендации на основе истории покупок (AI-модуль)
+  </p>
+  <div class="row row-cols-2 row-cols-md-4 g-3">
+    {% for rec in recommendations %}
+    <div class="col">
+      <div class="card h-100 shadow-sm product-card border-0">
+        <a href="{% url 'products:detail' rec.pk %}">
+          {% if rec.image %}
+          <img src="{{ rec.image.url }}" class="card-img-top product-img p-2" alt="{{ rec.name }}">
+          {% else %}
+          <div class="product-img d-flex align-items-center justify-content-center bg-light">
+            <i class="bi bi-gift text-secondary" style="font-size:2rem;"></i>
+          </div>
+          {% endif %}
+        </a>
+        <div class="card-body p-2 d-flex flex-column">
+          <h6 class="card-title small mb-1">
+            <a href="{% url 'products:detail' rec.pk %}" class="text-decoration-none text-dark">{{ rec.name }}</a>
+          </h6>
+          <div class="mt-auto">
+            <span class="fw-bold text-warning">{{ rec.price }} ₽</span>
+            {% if user.is_authenticated and rec.stock > 0 %}
+            <a href="{% url 'orders:add_to_cart' rec.pk %}" class="btn btn-warning btn-sm w-100 mt-1">
+              <i class="bi bi-cart-plus"></i>
+            </a>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+{% endif %}
+{% endblock %}

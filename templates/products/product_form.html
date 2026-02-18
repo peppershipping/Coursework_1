@@ -1,0 +1,89 @@
+{% extends 'base.html' %}
+{% block title %}{% if action == 'create' %}Добавить товар{% else %}Редактировать товар{% endif %} — ToyWorld{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-8">
+    <h2 class="mb-4">
+      {% if action == 'create' %}
+      <i class="bi bi-plus-circle text-warning"></i> Добавить товар
+      {% else %}
+      <i class="bi bi-pencil text-warning"></i> Редактировать: {{ product.name }}
+      {% endif %}
+    </h2>
+    <div class="card shadow-sm border-0">
+      <div class="card-body p-4">
+        <form method="post" enctype="multipart/form-data" novalidate>
+          {% csrf_token %}
+          <div class="row g-3">
+            <div class="col-12">
+              <label class="form-label fw-semibold">Название товара *</label>
+              <input type="text" name="name" class="form-control" value="{{ product.name|default:'' }}" required maxlength="200">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label fw-semibold">Категория</label>
+              <select name="category" class="form-select">
+                <option value="">— Без категории —</option>
+                {% for cat in categories %}
+                <option value="{{ cat.pk }}" {% if product.category_id == cat.pk %}selected{% endif %}>{{ cat.name }}</option>
+                {% endfor %}
+              </select>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label fw-semibold">Бренд</label>
+              <input type="text" name="brand" class="form-control" value="{{ product.brand|default:'' }}" maxlength="100">
+            </div>
+            <div class="col-12">
+              <label class="form-label fw-semibold">Описание</label>
+              <textarea name="description" class="form-control" rows="3">{{ product.description|default:'' }}</textarea>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label fw-semibold">Цена (руб.) *</label>
+              <div class="input-group">
+                <input type="number" name="price" class="form-control" value="{{ product.price|default:'' }}" required min="0" step="0.01">
+                <span class="input-group-text">₽</span>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label fw-semibold">Кол-во на складе</label>
+              <input type="number" name="stock" class="form-control" value="{{ product.stock|default:0 }}" min="0">
+            </div>
+            <div class="col-md-4">
+              <label class="form-label fw-semibold">Статус</label>
+              <select name="status" class="form-select">
+                <option value="active" {% if product.status == 'active' or not product %}selected{% endif %}>Активен</option>
+                <option value="inactive" {% if product.status == 'inactive' %}selected{% endif %}>Неактивен</option>
+                <option value="out_of_stock" {% if product.status == 'out_of_stock' %}selected{% endif %}>Нет в наличии</option>
+              </select>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label fw-semibold">Возраст от (лет)</label>
+              <input type="number" name="age_from" class="form-control" value="{{ product.age_from|default:0 }}" min="0" max="99">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label fw-semibold">Возраст до (лет)</label>
+              <input type="number" name="age_to" class="form-control" value="{{ product.age_to|default:99 }}" min="0" max="99">
+            </div>
+            <div class="col-12">
+              <label class="form-label fw-semibold">Изображение</label>
+              {% if product.image %}
+              <div class="mb-2">
+                <img src="{{ product.image.url }}" height="80" alt="Текущее изображение" class="rounded border">
+                <small class="text-muted ms-2">Текущее изображение</small>
+              </div>
+              {% endif %}
+              <input type="file" name="image" class="form-control" accept="image/*">
+            </div>
+          </div>
+          <div class="d-flex gap-2 mt-4">
+            <button type="submit" class="btn btn-warning fw-bold">
+              <i class="bi bi-check2"></i> {% if action == 'create' %}Добавить товар{% else %}Сохранить изменения{% endif %}
+            </button>
+            <a href="/" class="btn btn-outline-secondary">Отмена</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,81 @@
+{% extends 'base.html' %}
+{% block title %}Оформление заказа — ToyWorld{% endblock %}
+
+{% block content %}
+<h2 class="mb-4"><i class="bi bi-bag-check text-warning"></i> Оформление заказа</h2>
+
+<div class="row g-4">
+  <!-- Форма оформления -->
+  <div class="col-lg-7">
+    <div class="card shadow-sm border-0">
+      <div class="card-body p-4">
+        <h5 class="fw-bold mb-4">Данные доставки</h5>
+        <form method="post" novalidate>
+          {% csrf_token %}
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Адрес доставки *</label>
+            <textarea name="delivery_address" class="form-control" rows="3"
+              placeholder="Город, улица, дом, квартира" required>{{ default_address }}</textarea>
+            <small class="text-muted">Укажите полный адрес доставки</small>
+          </div>
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Способ оплаты</label>
+            <div class="d-flex gap-3 flex-wrap">
+              <div class="form-check">
+                <input class="form-check-input" type="radio" name="payment_method" value="card" id="card" checked>
+                <label class="form-check-label" for="card"><i class="bi bi-credit-card"></i> Банковская карта</label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input" type="radio" name="payment_method" value="online" id="online">
+                <label class="form-check-label" for="online"><i class="bi bi-phone"></i> Онлайн-оплата</label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input" type="radio" name="payment_method" value="cash" id="cash">
+                <label class="form-check-label" for="cash"><i class="bi bi-cash"></i> Наличными</label>
+              </div>
+            </div>
+          </div>
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Комментарий к заказу</label>
+            <textarea name="comment" class="form-control" rows="2" placeholder="Например: позвонить за час до доставки"></textarea>
+          </div>
+          <div class="d-flex gap-2 mt-4">
+            <button type="submit" class="btn btn-warning fw-bold btn-lg">
+              <i class="bi bi-check2-circle"></i> Подтвердить заказ
+            </button>
+            <a href="{% url 'orders:cart' %}" class="btn btn-outline-secondary btn-lg">← В корзину</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Состав заказа -->
+  <div class="col-lg-5">
+    <div class="card shadow-sm border-0">
+      <div class="card-header bg-white fw-bold border-0">
+        <i class="bi bi-list-check"></i> Ваш заказ
+      </div>
+      <div class="card-body p-0">
+        <ul class="list-group list-group-flush">
+          {% for item in items %}
+          <li class="list-group-item d-flex justify-content-between align-items-center py-3">
+            <div>
+              <span class="fw-semibold">{{ item.product.name }}</span><br>
+              <small class="text-muted">{{ item.product.price }} ₽ × {{ item.quantity }}</small>
+            </div>
+            <span class="fw-bold">{{ item.get_total_price }} ₽</span>
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+      <div class="card-footer bg-white border-0">
+        <div class="d-flex justify-content-between fw-bold fs-5">
+          <span>Итого:</span>
+          <span class="text-warning">{{ cart.get_total_price }} ₽</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

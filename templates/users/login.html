@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block title %}Вход — ToyWorld{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-5">
+    <div class="card shadow-sm border-0 mt-4">
+      <div class="card-body p-4">
+        <h3 class="card-title mb-4 text-center">
+          <i class="bi bi-person-lock text-warning"></i> Вход в аккаунт
+        </h3>
+        <form method="post">
+          {% csrf_token %}
+          <input type="hidden" name="next" value="{{ next }}">
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Имя пользователя</label>
+            <div class="input-group">
+              <span class="input-group-text"><i class="bi bi-person"></i></span>
+              <input type="text" name="username" class="form-control" placeholder="username" required autofocus>
+            </div>
+          </div>
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Пароль</label>
+            <div class="input-group">
+              <span class="input-group-text"><i class="bi bi-lock"></i></span>
+              <input type="password" name="password" class="form-control" placeholder="••••••" required>
+            </div>
+          </div>
+          <div class="d-grid mt-4">
+            <button type="submit" class="btn btn-warning fw-bold">
+              <i class="bi bi-box-arrow-in-right"></i> Войти
+            </button>
+          </div>
+        </form>
+        <hr>
+        <p class="text-center mb-0">
+          Нет аккаунта? <a href="{% url 'users:register' %}" class="text-warning fw-bold">Зарегистрируйтесь</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
