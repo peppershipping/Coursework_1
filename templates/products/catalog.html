@@ -76,10 +76,7 @@
       <h4 class="mb-0">
         {% if selected_category %}{{ selected_category.name }}
         {% elif query %}Результаты поиска: «{{ query }}»
-        {% elif sort == 'bestseller' %}🔥 Бестселлеры
-        {% elif sort == 'sale' %}🏷️ Акции
-        {% elif sort == 'newest' %}🆕 Новинки
-        {% else %}Все игрушки{% endif %}
+        {% else %}Все категории{% endif %}
       </h4>
       <span class="text-muted small">Найдено: {{ products|length }} товаров</span>
     </div>
