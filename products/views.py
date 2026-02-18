@@ -56,14 +56,20 @@ def catalog_view(request):
             pass
 
     # Сортировка
-    sort = request.GET.get('sort', '-created_at')
-    sort_options = {
-        'price_asc': 'price',
-        'price_desc': '-price',
-        'name': 'name',
-        'newest': '-created_at',
-    }
-    products = products.order_by(sort_options.get(sort, '-created_at'))
+    sort = request.GET.get('sort', 'newest')
+
+    if sort == 'bestseller':
+        products = products.filter(is_bestseller=True).order_by('-created_at')
+    elif sort == 'sale':
+        products = products.filter(discount_percent__gt=0).order_by('-discount_percent')
+    else:
+        sort_options = {
+            'price_asc': 'price',
+            'price_desc': '-price',
+            'name': 'name',
+            'newest': '-created_at',
+        }
+        products = products.order_by(sort_options.get(sort, '-created_at'))
 
     return render(request, 'products/catalog.html', {
         'categories': categories,
