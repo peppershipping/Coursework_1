@@ -32,7 +32,7 @@ def catalog_view(request):
         selected_category = get_object_or_404(Category, slug=category_slug, is_active=True)
         products = products.filter(category=selected_category)
 
-    # Поиск
+    # Поиск 
     query = request.GET.get('q', '').strip()
     if query:
         products = products.filter(
